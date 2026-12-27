@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dashboard | My Web</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;700">
+  <link rel="stylesheet" href="style.css?v=7">
+  <link rel="stylesheet" href="dashboard.css?v=7">
+</head>
+<body class="dash">
+  <header class="dash-header">
+    <img class="avatar" src="images/profile.jpg" alt="รูปโปรไฟล์" width="64" height="64">
+    <div>
+      <p class="logo">My Web</p>
+      <p class="subtitle">Dashboard ของ Passachon Salangam</p>
+    </div>
+  </header>
+
+  <nav class="dash-nav" aria-label="เมนูหลัก">
+    <a href="../../index.html">หน้าแรก</a>
+    <a href="dashboard.html" aria-current="page">Dashboard</a>
+  </nav>
+
+  <main class="dash-main">
+    <h1>ภาพรวมการสมัคร</h1>
+    <div class="cards">
+      <section class="stat-card"><h2>ผู้สมัครทั้งหมด</h2><p class="stat">96</p></section>
+      <section class="stat-card"><h2>สมัครวันนี้</h2><p class="stat">7</p></section>
+      <section class="stat-card"><h2>ที่นั่งเหลือ</h2><p class="stat">34</p></section>
+      <section class="stat-card"><h2>กิจกรรมที่เปิดรับ</h2><p class="stat">5</p></section>
+    </div>
+    <figure class="chart">
+      <img src="images/chart-960.png"
+        srcset="images/chart-480.png 480w, images/chart-960.png 960w, images/chart-1440.png 1440w"
+        sizes="(min-width: 1024px) 60vw, (min-width: 768px) 70vw, 100vw"
+        alt="กราฟจำนวนผู้สมัคร">
+      <figcaption>จำนวนผู้สมัคร (ข้อมูลสมมติ)</figcaption>
+    </figure>
+  </main>
+
+  <aside class="dash-aside">
+    <h2>สมัครล่าสุด</h2>
+    <ul class="recent">
+      <li>สมาชิกตัวอย่าง A · ค่ายเว็บ</li>
+      <li>สมาชิกตัวอย่าง B · อบรม Git</li>
+      <li>สมาชิกตัวอย่าง C · ค่ายเว็บ</li>
+    </ul>
+  </aside>
+
+  <footer class="dash-footer">© 2026 Passachon Salangam</footer>
+</body>
+</html>
