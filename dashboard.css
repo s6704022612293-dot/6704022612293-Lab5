@@ -2,14 +2,8 @@
 
 * { box-sizing: border-box; }
 
-body {
-  margin: 0;
-  font-family: 'Sarabun', Tahoma, sans-serif;
-  color: white;
-  background-color: #050E3C;
-}
-
-p { font-size: 20px; }
+/* ทุกกฎของหน้า Dashboard ขึ้นต้นด้วย .dashboard เพื่อไม่ให้ไปทับหน้า index.html */
+.dashboard p { font-size: 20px; }
 
 .dashboard {
   display: grid;
@@ -18,16 +12,16 @@ p { font-size: 20px; }
 }
 
 /* Header */
-header { grid-area: header; padding: 24px 20px; text-align: center; border-bottom: 3px solid #FF3838; }
-nav { grid-area: nav; display: flex; justify-content: center; gap: 24px; padding: 12px; }
-header, nav { background-color: #050E3C; }
-nav br, footer { display: none; }
-nav a { color: white; font-size: 20px; text-decoration: none; }
-nav a:hover { color: #FF3838; }
+.dashboard header { grid-area: header; padding: 24px 20px; text-align: center; border-bottom: 3px solid #FF3838; }
+.dashboard nav { grid-area: nav; display: flex; justify-content: center; gap: 24px; padding: 12px; }
+.dashboard header, .dashboard nav { background-color: #050E3C; }
+.dashboard nav br, .dashboard footer { display: none; }
+.dashboard nav a { color: white; font-size: 20px; text-decoration: none; }
+.dashboard nav a:hover { color: #FF3838; }
 
 #title { margin: 0; color: white; font-size: 32px; }
 
-main {
+.dashboard main {
   grid-area: main;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -38,7 +32,8 @@ main {
   padding: 32px 20px;
 }
 
-.card {
+.dashboard .card {
+  margin: 0;
   background-color: #0D1A5C;
   border: 3px solid #FF3838;
   border-radius: 24px;
@@ -46,11 +41,14 @@ main {
   text-align: center;
 }
 
-.card h3 { margin: 0 0 20px; color: #FF3838; font-size: 26px; }
+.dashboard .card h3 { margin: 0 0 20px; color: #FF3838; font-size: 26px; }
 
-.card .profile-img {
-  width: 170px;
-  height: 170px;
+/* รูปกว้างตามการ์ด แต่ไม่เกิน 150px (Lab 5 ขั้นที่ 28) */
+.dashboard .card .profile-img {
+  width: 100%;
+  max-width: 150px;
+  height: auto;
+  aspect-ratio: 1 / 1;
   object-fit: cover;
   margin: 0 auto 16px;
   padding: 0;
@@ -62,11 +60,11 @@ main {
   transition: 0.3s;
 }
 
-.card .profile-img:hover { border-color: yellow; transform: scale(1.1); }
+.dashboard .card .profile-img:hover { border-color: yellow; transform: scale(1.1); }
 
-.card p { margin: 0; color: white; }
+.dashboard .card p { margin: 0; color: white; }
 
-.bar {
+.dashboard .bar {
   background-color: #FF3838;
   color: white;
   font-weight: bold;
@@ -76,15 +74,21 @@ main {
 }
 
 /* Courses and Activities */
-.card:nth-child(n+3) { font-size: 22px; font-weight: bold; }
+.dashboard .card:nth-child(n+3) { font-size: 22px; font-weight: bold; }
 
 @media (min-width: 768px) {
   .dashboard {
     grid-template-columns: minmax(0, 1fr) auto;
     grid-template-areas: "header nav" "main main";
   }
-  header { text-align: left; padding: 24px 28px; }
+  .dashboard header { text-align: left; padding: 24px 28px; }
   #title { text-align: left; }
-  nav { align-items: center; padding: 0 36px; border-bottom: 3px solid #FF3838; }
-  main { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .dashboard nav { align-items: center; padding: 0 36px; border-bottom: 3px solid #FF3838; }
+  .dashboard main { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* จอไม่เกิน 600px: พื้นหลังเปลี่ยนสี และหัวข้อเล็กลง (Lab 5 ขั้นที่ 10 และ 22) */
+@media (max-width: 600px) {
+  body { background-color: #3A0A3F; }
+  #title { font-size: 26px; }
 }
