@@ -10,7 +10,6 @@
   --radius: 12px;
 }
 
-/* ผังจอเล็ก */
 .dash {
   display: grid;
   grid-template-columns: 1fr;
@@ -21,22 +20,26 @@
 .dash-aside  { grid-area: aside; }
 .dash-footer { grid-area: footer; }
 .dash-main, .dash-aside { min-width: 0; padding: var(--space-m); }
-.dash-main h1 { margin-top: 0; }
+.dash-main h1 { margin-top: 0; font-size: clamp(1.5rem, 1rem + 2.5vw, 2.5rem); }
 
-/* ส่วนหัว */
+/* ส่วนหัว + หน่วย svh */
 .dash-header {
   grid-area: header;
+  min-height: 20vh;
   display: flex;
-  align-items: center;
-  gap: var(--space-m);
+  flex-direction: column;
+  justify-content: center;
   padding: var(--space-m) var(--space-l);
   background: var(--color-surface);
   border-bottom: 4px solid var(--color-primary);
 }
+@supports (height: 100svh) {
+  .dash-header { min-height: 20svh; }
+}
+.brand { display: flex; align-items: center; gap: var(--space-m); }
 .dash-header p { margin: 0; line-height: 1.4; }
 .logo { font-size: 28px; font-weight: 700; color: white; }
 .subtitle { font-size: 18px; color: var(--color-muted); }
-
 .avatar {
   flex: none;
   width: 64px;
@@ -48,10 +51,11 @@
 }
 .avatar:hover { border-color: yellow; transform: scale(1.1); }
 
-/* เมนู */
+/* เมนู + order */
 .dash-nav {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   gap: var(--space-s);
   padding: var(--space-s) var(--space-m);
   background: var(--color-surface);
@@ -59,26 +63,55 @@
 }
 .dash-nav a { color: white; padding: 4px var(--space-s); border-radius: var(--radius); text-decoration: none; }
 .dash-nav a:hover { color: yellow; }
-.dash-nav a[aria-current="page"] { background: var(--color-primary); }
+.dash-nav a[aria-current="page"] { background: var(--color-primary); order: -1; }
 
-/* การ์ด */
+/* การ์ด + Container Queries */
 .cards { display: flex; flex-wrap: wrap; gap: var(--space-m); }
 .stat-card {
   flex: 1 1 100%;
+  container-type: inline-size;
   padding: var(--space-m);
   border: 1px solid var(--color-border);
   border-left: 6px solid var(--color-accent);
   border-radius: var(--radius);
   background: var(--color-surface);
 }
-.stat-card h2 { margin: 0; font-size: 18px; color: var(--color-muted); }
+.stat-card h2 { margin: 0; font-size: clamp(14px, 6cqi, 20px); color: var(--color-muted); }
 .stat { margin: 0; font-size: 36px; font-weight: 700; color: var(--color-primary); }
+@container (min-width: 280px) {
+  .stat { font-size: 44px; }
+}
 
-/* กราฟ รายการ และส่วนท้าย */
+/* กราฟ + aspect-ratio */
 .chart { margin: var(--space-l) 0 0; }
-.chart img { max-width: 100%; height: auto; border-radius: var(--radius); }
+.chart img {
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: contain;
+  background: var(--color-surface);
+  border-radius: var(--radius);
+}
 .chart figcaption { color: var(--color-muted); }
-.recent { padding-left: var(--space-l); }
+
+/* รายการ ลิงก์ด่วน และส่วนท้าย */
+.recent { width: min(100%, 40ch); padding-left: var(--space-l); }
+.quick {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  gap: var(--space-s);
+  grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+  grid-auto-rows: 56px;
+}
+.quick a {
+  display: grid;
+  place-items: center;
+  height: 100%;
+  color: white;
+  border: 1px solid var(--color-border);
+}
 .dash-footer { padding: var(--space-m); text-align: center; color: var(--color-muted); }
 
 @media (min-width: 768px) {
@@ -95,6 +128,7 @@
     border-bottom: none;
     border-right: 1px solid var(--color-border);
   }
+  .dash-nav a[aria-current="page"] { order: 0; }
   .stat-card { flex-basis: calc(50% - var(--space-m)); }
 }
 
@@ -108,7 +142,41 @@
   }
 }
 
-/* จอแคบพื้นหลังเปลี่ยนสี */
 @media (max-width: 600px) {
   body { background-color: #3A0A3F; }
+}
+
+/* เอฟเฟกต์ตามอุปกรณ์ชี้ */
+@media (hover: hover) and (pointer: fine) {
+  .stat-card { transition: box-shadow 0.2s, transform 0.2s; }
+  .stat-card:hover { box-shadow: 0 4px 12px rgb(0 0 0 / 0.5); transform: translateY(-2px); }
+}
+@media (pointer: coarse) {
+  .dash-nav a, .quick a { min-height: 44px; padding: 12px; }
+}
+
+/* การ์ดค่อย ๆ ปรากฏ */
+@keyframes card-in {
+  from { opacity: 0; transform: translateY(12px); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .stat-card { animation: card-in .4s cubic-bezier(.2,.8,.2,1) backwards; }
+  .stat-card:nth-child(2) { animation-delay: 0.1s; }
+  .stat-card:nth-child(3) { animation-delay: 0.2s; }
+  .stat-card:nth-child(4) { animation-delay: 0.3s; }
+}
+
+/* ธีมมืดตามเครื่อง */
+@media (prefers-color-scheme: dark) {
+  :root { --color-surface: #1f2933; --color-border: #3e4c59; --color-muted: #9ca3af; }
+  body { background: #111827; color: #e5e7eb; }
+  .stat { color: #93c5fd; }
+}
+
+/* การพิมพ์ */
+@media print {
+  .dash-nav, .quick { display: none; }
+  .dash { display: block; }
+  .stat-card { break-inside: avoid; }
+  .dash, .dash * { color: black !important; background: white !important; }
 }
