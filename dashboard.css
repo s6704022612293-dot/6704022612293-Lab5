@@ -1,114 +1,94 @@
-:root {
-  --color-primary: #FF3838;
-  --color-accent: yellow;
-  --color-surface: #0D1A5C;
-  --color-border: #33408A;
-  --color-muted: #C5CAE9;
-  --space-s: 8px;
-  --space-m: 16px;
-  --space-l: 24px;
-  --radius: 12px;
-}
+@import url('https://fonts.googleapis.com/css2?family=Sarabun:wght@400;700&display=swap');
 
-/* ผังจอเล็ก */
-.dash {
+* { box-sizing: border-box; }
+
+/* ทุกกฎของหน้า Dashboard ขึ้นต้นด้วย .dashboard เพื่อไม่ให้ไปทับหน้า index.html */
+.dashboard p { font-size: 20px; }
+
+.dashboard {
   display: grid;
-  grid-template-columns: 1fr;
-  grid-template-areas: "header" "nav" "main" "aside" "footer";
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: "header" "nav" "main";
 }
-.dash-nav    { grid-area: nav; }
-.dash-main   { grid-area: main; }
-.dash-aside  { grid-area: aside; }
-.dash-footer { grid-area: footer; }
-.dash-main, .dash-aside { min-width: 0; padding: var(--space-m); }
-.dash-main h1 { margin-top: 0; }
 
-/* ส่วนหัว */
-.dash-header {
-  grid-area: header;
-  display: flex;
-  align-items: center;
-  gap: var(--space-m);
-  padding: var(--space-m) var(--space-l);
-  background: var(--color-surface);
-  border-bottom: 4px solid var(--color-primary);
+/* Header */
+.dashboard header { grid-area: header; padding: 24px 20px; text-align: center; border-bottom: 3px solid #FF3838; }
+.dashboard nav { grid-area: nav; display: flex; justify-content: center; gap: 24px; padding: 12px; }
+.dashboard header, .dashboard nav { background-color: #050E3C; }
+.dashboard nav br, .dashboard footer { display: none; }
+.dashboard nav a { color: white; font-size: 20px; text-decoration: none; }
+.dashboard nav a:hover { color: #FF3838; }
+
+#title { margin: 0; color: white; font-size: 32px; }
+
+.dashboard main {
+  grid-area: main;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 24px;
+  width: 100%;
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 32px 20px;
 }
-.dash-header p { margin: 0; line-height: 1.4; }
-.logo { font-size: 28px; font-weight: 700; color: white; }
-.subtitle { font-size: 18px; color: var(--color-muted); }
 
-.avatar {
-  flex: none;
-  width: 64px;
-  height: 64px;
-  border-radius: 50%;
+.dashboard .card {
+  margin: 0;
+  background-color: #0D1A5C;
+  border: 3px solid #FF3838;
+  border-radius: 24px;
+  padding: 24px;
+  text-align: center;
+}
+
+.dashboard .card h3 { margin: 0 0 20px; color: #FF3838; font-size: 26px; }
+
+/* รูปกว้างตามการ์ด แต่ไม่เกิน 150px (Lab 5 ขั้นที่ 28) */
+.dashboard .card .profile-img {
+  width: 100%;
+  max-width: 150px;
+  height: auto;
+  aspect-ratio: 1 / 1;
   object-fit: cover;
-  border: 3px solid var(--color-primary);
+  margin: 0 auto 16px;
+  padding: 0;
+  border-radius: 50%;
+  display: block;
+  border: 5px solid #FF3838;
+  box-shadow: 0 0 10px #FF3838;
+  background-color: #050E3C;
   transition: 0.3s;
 }
-.avatar:hover { border-color: yellow; transform: scale(1.1); }
 
-/* เมนู */
-.dash-nav {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-s);
-  padding: var(--space-s) var(--space-m);
-  background: var(--color-surface);
-  border-bottom: 1px solid var(--color-border);
+.dashboard .card .profile-img:hover { border-color: yellow; transform: scale(1.1); }
+
+.dashboard .card p { margin: 0; color: white; }
+
+.dashboard .bar {
+  background-color: #FF3838;
+  color: white;
+  font-weight: bold;
+  padding: 10px;
+  margin-bottom: 18px;
+  border-radius: 10px;
 }
-.dash-nav a { color: white; padding: 4px var(--space-s); border-radius: var(--radius); text-decoration: none; }
-.dash-nav a:hover { color: yellow; }
-.dash-nav a[aria-current="page"] { background: var(--color-primary); }
 
-/* การ์ด */
-.cards { display: flex; flex-wrap: wrap; gap: var(--space-m); }
-.stat-card {
-  flex: 1 1 100%;
-  padding: var(--space-m);
-  border: 1px solid var(--color-border);
-  border-left: 6px solid var(--color-accent);
-  border-radius: var(--radius);
-  background: var(--color-surface);
-}
-.stat-card h2 { margin: 0; font-size: 18px; color: var(--color-muted); }
-.stat { margin: 0; font-size: 36px; font-weight: 700; color: var(--color-primary); }
-
-/* กราฟ รายการ และส่วนท้าย */
-.chart { margin: var(--space-l) 0 0; }
-.chart img { max-width: 100%; height: auto; border-radius: var(--radius); }
-.chart figcaption { color: var(--color-muted); }
-.recent { padding-left: var(--space-l); }
-.dash-footer { padding: var(--space-m); text-align: center; color: var(--color-muted); }
+/* Courses and Activities */
+.dashboard .card:nth-child(n+3) { font-size: 22px; font-weight: bold; }
 
 @media (min-width: 768px) {
-  .dash {
-    grid-template-columns: 200px 1fr;
-    grid-template-areas:
-      "header header"
-      "nav    main"
-      "nav    aside"
-      "footer footer";
+  .dashboard {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas: "header nav" "main main";
   }
-  .dash-nav {
-    flex-direction: column;
-    border-bottom: none;
-    border-right: 1px solid var(--color-border);
-  }
-  .stat-card { flex-basis: calc(50% - var(--space-m)); }
+  .dashboard header { text-align: left; padding: 24px 28px; }
+  #title { text-align: left; }
+  .dashboard nav { align-items: center; padding: 0 36px; border-bottom: 3px solid #FF3838; }
+  .dashboard main { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
-@media (min-width: 1024px) {
-  .dash {
-    grid-template-columns: 200px 1fr 280px;
-    grid-template-areas:
-      "header header header"
-      "nav    main   aside"
-      "footer footer footer";
-  }
-}
-
-/* จอแคบพื้นหลังเปลี่ยนสี */
+/* จอไม่เกิน 600px: พื้นหลังเปลี่ยนสี และหัวข้อเล็กลง (Lab 5 ขั้นที่ 10 และ 22) */
 @media (max-width: 600px) {
   body { background-color: #3A0A3F; }
+  #title { font-size: 26px; }
 }
